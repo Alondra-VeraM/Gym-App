@@ -1,0 +1,9 @@
+{
+  "appId": "com.gymvett.app",
+  "appName": "WorkOut Black",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

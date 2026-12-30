@@ -113,7 +113,6 @@ CREATE TABLE IF NOT EXISTS progreso_entrenamientos (
   nombre_sesion TEXT NOT NULL,
   fecha DATE NOT NULL DEFAULT CURRENT_DATE,
   duracion_min INT DEFAULT 45,
-  volumen_kg NUMERIC(8,2) DEFAULT 0,
   ejercicios_completados INT DEFAULT 0,
   notas JSONB DEFAULT '[]'::jsonb,
   creado_en TIMESTAMPTZ DEFAULT NOW()

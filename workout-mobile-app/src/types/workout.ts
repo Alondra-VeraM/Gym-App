@@ -47,6 +47,8 @@ export interface ExerciseItem {
   repeticiones?: string;
   tiempo_descanso?: string;
   descripcion?: string;
+  buenas_practicas?: string[];
+  malas_practicas?: string[];
 }
 
 export interface AuthUser {

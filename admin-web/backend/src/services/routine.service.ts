@@ -1,52 +1,9 @@
 import { isSupabaseConfigured } from '../config/env';
-import { getSupabaseAdminClient, getSupabaseClient } from '../config/supabase';
-
-const FALLBACK_OFFICIAL_ROUTINES = [
-  {
-    id: 'of-empuje',
-    nombre: 'Empuje',
-    etiqueta: 'HIPERTROFIA',
-    musculos: ['Pecho', 'Hombros', 'Tríceps'],
-    ejerciciosCount: 5,
-    descripcion: 'Rutina oficial enfocada en pecho, hombro anterior y tríceps.',
-    ejercicios: [
-      { ejercicioId: 'ex-pecho-1', nombre: 'Press de Banca Plano', series: '4 series', repeticiones: '8-10 reps', tiempoDescanso: '90 seg' },
-      { ejercicioId: 'ex-pecho-2', nombre: 'Aperturas en Peck Deck', series: '3 series', repeticiones: '12-15 reps', tiempoDescanso: '60 seg' },
-      { ejercicioId: 'ex-hombro-1', nombre: 'Press Militar con Mancuernas', series: '4 series', repeticiones: '10 reps', tiempoDescanso: '90 seg' },
-    ],
-  },
-  {
-    id: 'of-traccion',
-    nombre: 'Tracción',
-    etiqueta: 'HIPERTROFIA',
-    musculos: ['Espalda', 'Dorsales', 'Trapecio', 'Bíceps'],
-    ejerciciosCount: 5,
-    descripcion: 'Rutina oficial enfocada en dorsales, espalda alta y bíceps.',
-    ejercicios: [
-      { ejercicioId: 'ex-espalda-1', nombre: 'Jalón al Pecho en Polea', series: '4 series', repeticiones: '10-12 reps', tiempoDescanso: '90 seg' },
-      { ejercicioId: 'ex-bicep-1', nombre: 'Curl de Bíceps en Barra Z', series: '3 series', repeticiones: '10-12 reps', tiempoDescanso: '60 seg' },
-    ],
-  },
-  {
-    id: 'of-pierna',
-    nombre: 'Pierna',
-    etiqueta: 'TREN INFERIOR',
-    musculos: ['Cuádriceps', 'Glúteos', 'Femorales', 'Pantorrillas'],
-    ejerciciosCount: 5,
-    descripcion: 'Rutina oficial completa para tren inferior.',
-    ejercicios: [
-      { ejercicioId: 'ex-pierna-1', nombre: 'Prensa de Piernas 45°', series: '4 series', repeticiones: '12 reps', tiempoDescanso: '120 seg' },
-      { ejercicioId: 'ex-gluteo-1', nombre: 'Hip Thrust en Máquina', series: '4 series', repeticiones: '10-12 reps', tiempoDescanso: '90 seg' },
-    ],
-  },
-];
+import { getSupabaseClient, getSupabaseUserClient } from '../config/supabase';
 
 export async function listOfficialRoutines(muscle?: string) {
   if (!isSupabaseConfigured()) {
-    if (!muscle) return FALLBACK_OFFICIAL_ROUTINES;
-    return FALLBACK_OFFICIAL_ROUTINES.filter((r) =>
-      r.musculos.some((m) => m.toLowerCase() === muscle.toLowerCase()),
-    );
+    return [];
   }
 
   const supabase = getSupabaseClient();
@@ -68,8 +25,8 @@ export async function listOfficialRoutines(muscle?: string) {
   );
 }
 
-export async function listUserRoutines(userId: string) {
-  const supabase = getSupabaseAdminClient();
+export async function listUserRoutines(accessToken: string, userId: string) {
+  const supabase = getSupabaseUserClient(accessToken);
   const { data, error } = await supabase
     .from('rutinas_usuario')
     .select('*')
@@ -79,8 +36,12 @@ export async function listUserRoutines(userId: string) {
   return data;
 }
 
-export async function createUserRoutine(userId: string, payload: Record<string, unknown>) {
-  const supabase = getSupabaseAdminClient();
+export async function createUserRoutine(
+  accessToken: string,
+  userId: string,
+  payload: Record<string, unknown>,
+) {
+  const supabase = getSupabaseUserClient(accessToken);
   const { data, error } = await supabase
     .from('rutinas_usuario')
     .insert({
@@ -92,4 +53,40 @@ export async function createUserRoutine(userId: string, payload: Record<string, 
     .single();
   if (error) throw new Error(error.message);
   return data;
+}
+
+export async function updateUserRoutine(
+  accessToken: string,
+  userId: string,
+  routineId: string,
+  payload: Record<string, unknown>,
+) {
+  const supabase = getSupabaseUserClient(accessToken);
+  const { data, error } = await supabase
+    .from('rutinas_usuario')
+    .update({
+      ...payload,
+      actualizado_en: new Date().toISOString(),
+    })
+    .eq('id', routineId)
+    .eq('usuario_id', userId)
+    .select()
+    .single();
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+export async function deleteUserRoutine(
+  accessToken: string,
+  userId: string,
+  routineId: string,
+) {
+  const supabase = getSupabaseUserClient(accessToken);
+  const { error } = await supabase
+    .from('rutinas_usuario')
+    .delete()
+    .eq('id', routineId)
+    .eq('usuario_id', userId);
+  if (error) throw new Error(error.message);
+  return { deleted: true };
 }

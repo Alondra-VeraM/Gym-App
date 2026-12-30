@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { Calendar, Home, MapPin, User } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Bot, Calendar, Home, MapPin, User } from 'lucide-react';
 import { AuthProvider, useAuth } from './auth/AuthContext';
 import { AuthModal } from './auth/AuthModal';
+import { CoachModal } from './components/CoachModal';
 import { HomeAnatomyModule } from './modules/HomeAnatomyModule';
 import { SplitModule } from './modules/SplitModule';
 import { ProfileModule } from './modules/ProfileModule';
@@ -10,6 +12,7 @@ type Tab = 'home' | 'split' | 'profile';
 
 function MainShell() {
   const [tab, setTab] = useState<Tab>('home');
+  const [coachOpen, setCoachOpen] = useState(false);
   const { user, openAuthModal } = useAuth();
 
   return (
@@ -74,11 +77,31 @@ function MainShell() {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 pt-6 pb-12">
-        {tab === 'home' && <HomeAnatomyModule />}
-        {tab === 'split' && <SplitModule />}
-        {tab === 'profile' && <ProfileModule />}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={tab}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {tab === 'home' && <HomeAnatomyModule />}
+            {tab === 'split' && <SplitModule />}
+            {tab === 'profile' && <ProfileModule />}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
+      <button
+        type="button"
+        onClick={() => setCoachOpen(true)}
+        className="fixed right-4 bottom-5 z-40 flex items-center gap-2 rounded-full bg-yellow-400 px-4 py-3 text-xs font-black text-black shadow-lg shadow-yellow-400/20 transition hover:scale-105 hover:bg-yellow-300"
+      >
+        <Bot className="h-4 w-4" />
+        Coach IA
+      </button>
+
+      <CoachModal isOpen={coachOpen} onClose={() => setCoachOpen(false)} />
       <AuthModal />
     </div>
   );

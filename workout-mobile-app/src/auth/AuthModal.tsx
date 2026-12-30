@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -75,8 +76,6 @@ export function AuthModal() {
     mode: 'onTouched',
   });
 
-  if (!isAuthModalOpen) return null;
-
   const switchMode = (nextMode: AuthMode) => {
     setMode(nextMode);
     setServerError(null);
@@ -126,8 +125,22 @@ export function AuthModal() {
   });
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#090a0d]/95 p-4 backdrop-blur-md">
-      <div className="relative w-full max-w-sm rounded-3xl border border-zinc-800/80 bg-[#0d0e12] p-6 shadow-2xl">
+    <AnimatePresence>
+      {isAuthModalOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#090a0d]/95 p-4 backdrop-blur-md"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 14 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 10 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="relative w-full max-w-sm rounded-3xl border border-zinc-800/80 bg-[#0d0e12] p-6 shadow-2xl"
+          >
         <button
           type="button"
           onClick={() => {
@@ -445,7 +458,9 @@ export function AuthModal() {
             </button>
           </form>
         )}
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

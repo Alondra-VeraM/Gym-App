@@ -2,6 +2,10 @@
 -- Políticas RLS: lectura pública para catálogo y rutinas oficiales;
 -- acceso privado por dueño (auth.uid()) para perfil, rutinas, split y progreso.
 
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON TABLE sucursales, musculos, maquinas, ejercicios, rutinas_oficiales TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE usuarios, rutinas_usuario, split_semanal, progreso_entrenamientos TO authenticated;
+
 ALTER TABLE sucursales ENABLE ROW LEVEL SECURITY;
 ALTER TABLE musculos ENABLE ROW LEVEL SECURITY;
 ALTER TABLE maquinas ENABLE ROW LEVEL SECURITY;

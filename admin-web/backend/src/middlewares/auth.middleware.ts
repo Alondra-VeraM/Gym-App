@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import { getSupabaseClient } from '../config/supabase';
 
 export interface AuthenticatedRequest extends Request {
+  accessToken?: string;
   user?: {
     id: string;
     email?: string;
@@ -30,6 +31,7 @@ export async function requireAuth(
       return;
     }
 
+    req.accessToken = token;
     req.user = {
       id: data.user.id,
       email: data.user.email,

@@ -17,10 +17,10 @@
     - Ejercicios favoritos (`ejercicios_favoritos`)
   - Las rutinas sugeridas por el Coach pueden guardarse directamente en **`Tus Rutinas`** con 1 clic (pidiendo inicio de sesión si es invitado).
 - **Optimizaciones para estabilidad y ahorro de tokens:**
-  1. **Caché del catálogo en memoria (`TTL` de 5 min):** Evita consultar `ejercicios` a Supabase en cada mensaje.
-  2. **Filtrado inteligente de ejercicios + `maxOutputTokens: 700`:** Envía a la IA solo los músculos relevantes a la petición (~28–32 ejercicios en lugar de 120), reduciendo ~70% el consumo de tokens de entrada y acelerando la respuesta.
+  1. **Catálogo local en JSON (`admin-web/backend/src/data/exercises.local.json`, 97 ejercicios):** Se lee directo de disco/RAM y se sincroniza en segundo plano con Supabase cada 6 horas.
+  2. **Selección local + ajustes con IA (`maxOutputTokens: 450`):** El backend elige localmente los 4–5 ejercicios exactos del músculo solicitado (`0 tokens` de catálogo) y solo envía esa selección mínima a Gemini para redactar el consejo y ajustar series/repeticiones/descanso (~85–90% menos tokens).
   3. **Rate limit por usuario o IP:** Máximo 15 mensajes cada 10 minutos y 40 mensajes cada 24 horas (`HTTP 429` con aviso claro).
-  4. **Respaldo instantáneo (`local-backup`):** Si Gemini (`gemini-3.5-flash-lite`, `gemini-flash-lite-latest`) o Groq están saturados o superan 6.5 s, responde al instante usando los datos reales de la BD sin mostrar errores al usuario.
+  4. **Respaldo instantáneo (`local-backup`):** Si Gemini (`gemini-3.5-flash-lite`, `gemini-flash-lite-latest`) o Groq están saturados o superan 6.5 s, responde al instante usando el catálogo local y los datos reales de la BD sin mostrar errores al usuario.
 
 ---
 

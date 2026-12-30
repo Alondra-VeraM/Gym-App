@@ -1,0 +1,972 @@
+[
+  {
+    "id": "ex-abdomen-1",
+    "nombre": "Crunch en Polea Alta",
+    "musculo": "Abdomen",
+    "tipo_equipo": "maquina",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-abs-bank",
+    "nombre": "Abs bank",
+    "musculo": "Abdomen",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15-20 reps",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ej-maq-back-extention-abs",
+    "nombre": "Back extention",
+    "musculo": "Abdomen",
+    "tipo_equipo": "maquina",
+    "dificultad": "Intermedio",
+    "series": "3 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-abdominal-machine",
+    "nombre": "Abdominal machine",
+    "musculo": "Abdomen",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15-20 reps",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ej-calist-plancha",
+    "nombre": "Plancha (tapete)",
+    "musculo": "Abdomen",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "45-60 seg",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ej-manc-giros-rusos",
+    "nombre": "Giros rusos con mancuerna",
+    "musculo": "Abdomen",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Intermedio",
+    "series": "3 series",
+    "repeticiones": "20 giros",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ej-manc-crunch-mancuerna",
+    "nombre": "Crunch con mancuerna (peso añadido)",
+    "musculo": "Abdomen",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15 reps",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ej-calist-rueda-abdominal",
+    "nombre": "Rueda abdominal",
+    "musculo": "Abdomen",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Avanzado",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-calist-elevacion-piernas",
+    "nombre": "Elevación de piernas (jaula multifuncional)",
+    "musculo": "Abdomen",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-calist-crunch-tapete",
+    "nombre": "Crunch (tapete)",
+    "musculo": "Abdomen",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "20 reps",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ex-abductor-1",
+    "nombre": "Abducción de Cadera en Máquina",
+    "musculo": "Abductores",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "3 series",
+    "repeticiones": "15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ex-aductor-1",
+    "nombre": "Aducción de Cadera en Máquina",
+    "musculo": "Aductores",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "3 series",
+    "repeticiones": "15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-abductor-aductor",
+    "nombre": "Abductor/aductor",
+    "musculo": "Aductores y Abductores",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15-20 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-calist-elevacion-lateral-pierna",
+    "nombre": "Elevación lateral de pierna de pie (con liga en forma de “8” o banda de resistencia)",
+    "musculo": "Aductores y Abductores",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15-20 reps",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ej-calist-sentadilla-sumo",
+    "nombre": "Sentadilla sumo de peso corporal",
+    "musculo": "Aductores y Abductores",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15-20 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ex-antebrazo-1",
+    "nombre": "Curl de Muñeca con Barra",
+    "musculo": "Antebrazos",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "3 series",
+    "repeticiones": "15 reps",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ej-manc-curl-muneca",
+    "nombre": "Curl de muñeca",
+    "musculo": "Antebrazos",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15-20 reps",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ej-manc-curl-muneca-inverso",
+    "nombre": "Curl de muñeca inverso",
+    "musculo": "Antebrazos",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15-20 reps",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ej-calist-colgado-barra",
+    "nombre": "Colgado en barra de dominadas (jaula multifuncional)",
+    "musculo": "Antebrazos",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "45-60 seg",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ex-bicep-1",
+    "nombre": "Curl de Bíceps en Barra Z",
+    "musculo": "Bíceps",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "3 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-curl-biceps",
+    "nombre": "Máquina curl bíceps",
+    "musculo": "Bíceps",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-predicador",
+    "nombre": "Máquina predicador",
+    "musculo": "Bíceps",
+    "tipo_equipo": "maquina",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-manc-curl-biceps",
+    "nombre": "Curl de bíceps",
+    "musculo": "Bíceps",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-manc-curl-martillo",
+    "nombre": "Curl martillo",
+    "musculo": "Bíceps",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-manc-curl-predicador",
+    "nombre": "Curl predicador (usando banco predicador si aplica, o apoyado en banco ajustable)",
+    "musculo": "Bíceps",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-calist-dominadas-supinas",
+    "nombre": "Dominadas con agarre supino (jaula multifuncional)",
+    "musculo": "Bíceps",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "8-10 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ex-cuad-1",
+    "nombre": "Prensa de Piernas 45°",
+    "musculo": "Cuádriceps",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "12 reps",
+    "tiempo_descanso": "120 seg"
+  },
+  {
+    "id": "ej-maq-leg-press-cuad",
+    "nombre": "Leg press",
+    "musculo": "Cuádriceps",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-maq-sentadilla-hack",
+    "nombre": "Sentadilla hack",
+    "musculo": "Cuádriceps",
+    "tipo_equipo": "maquina",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "8-10 reps",
+    "tiempo_descanso": "120 seg"
+  },
+  {
+    "id": "ej-maq-sentadilla-libre",
+    "nombre": "Sentadilla libre",
+    "musculo": "Cuádriceps",
+    "tipo_equipo": "maquina",
+    "dificultad": "Avanzado",
+    "series": "4 series",
+    "repeticiones": "8-10 reps",
+    "tiempo_descanso": "120 seg"
+  },
+  {
+    "id": "ej-maq-ext-cuadriceps",
+    "nombre": "Extensión de cuádriceps",
+    "musculo": "Cuádriceps",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-smith-sentadilla",
+    "nombre": "Smith (sentadilla)",
+    "musculo": "Cuádriceps",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-maq-leg-press-horizontal-cuad",
+    "nombre": "Leg press horizontal",
+    "musculo": "Cuádriceps",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-maq-prensa-estiramiento-piernas",
+    "nombre": "Prensa de estiramiento de piernas (horizontal)",
+    "musculo": "Cuádriceps",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "3 series",
+    "repeticiones": "15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-manc-sentadilla-goblet",
+    "nombre": "Sentadilla goblet con mancuerna",
+    "musculo": "Cuádriceps",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-manc-zancadas",
+    "nombre": "Zancadas con mancuernas",
+    "musculo": "Cuádriceps",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps por pierna",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-manc-step-ups",
+    "nombre": "Step-ups con mancuernas (banco ajustable)",
+    "musculo": "Cuádriceps",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "12 reps por pierna",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-barra-sentadilla-libre",
+    "nombre": "Sentadilla libre",
+    "musculo": "Cuádriceps",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Avanzado",
+    "series": "4 series",
+    "repeticiones": "8-10 reps",
+    "tiempo_descanso": "120 seg"
+  },
+  {
+    "id": "ej-calist-sentadillas-corporales",
+    "nombre": "Sentadillas de peso corporal",
+    "musculo": "Cuádriceps",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "20 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-calist-zancadas-corporales",
+    "nombre": "Zancadas de peso corporal",
+    "musculo": "Cuádriceps",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15 reps por pierna",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ex-dorsal-1",
+    "nombre": "Remo en Polea Baja Unilateral",
+    "musculo": "Dorsales",
+    "tipo_equipo": "maquina",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "75 seg"
+  },
+  {
+    "id": "ex-espalda-1",
+    "nombre": "Jalón al Pecho en Polea",
+    "musculo": "Espalda",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-maq-jalon-pecho-cybex",
+    "nombre": "Jalón al pecho en Máquina",
+    "musculo": "Espalda",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-maq-jalon-mov-lateral",
+    "nombre": "Jalón lateral en Máquina",
+    "musculo": "Espalda",
+    "tipo_equipo": "maquina",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-maq-remo-cybex",
+    "nombre": "Remo en Máquina",
+    "musculo": "Espalda",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-maq-extension-espalda-baja",
+    "nombre": "Extensión de espalda baja",
+    "musculo": "Espalda",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "3 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-espalda-baja-cybex",
+    "nombre": "Espalda baja en Máquina",
+    "musculo": "Espalda",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "3 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-hiperextension",
+    "nombre": "Hiperextensión",
+    "musculo": "Espalda",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "3 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-dominadas-asistidas",
+    "nombre": "Dominadas asistidas",
+    "musculo": "Espalda",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "8-10 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-manc-remo-una-mano",
+    "nombre": "Remo a una mano (apoyado en banco)",
+    "musculo": "Espalda",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-calist-dominadas",
+    "nombre": "Dominadas (jaula multifuncional)",
+    "musculo": "Espalda",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Avanzado",
+    "series": "4 series",
+    "repeticiones": "8-10 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ex-femoral-1",
+    "nombre": "Curl Femoral Tumbado",
+    "musculo": "Femorales",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "12 reps",
+    "tiempo_descanso": "75 seg"
+  },
+  {
+    "id": "ej-maq-femoral-sentado",
+    "nombre": "Femoral sentado",
+    "musculo": "Femorales",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-curl-femoral-acostado",
+    "nombre": "Curl femoral acostado",
+    "musculo": "Femorales",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-manc-peso-muerto-rumano",
+    "nombre": "Peso muerto rumano con mancuernas",
+    "musculo": "Femorales",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-calist-puente-femoral",
+    "nombre": "Puente femoral / glute-ham bridge (colchón)",
+    "musculo": "Femorales",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ex-gluteo-1",
+    "nombre": "Hip Thrust en Máquina",
+    "musculo": "Glúteos",
+    "tipo_equipo": "maquina",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-maq-hip-thrust",
+    "nombre": "Hip thrust",
+    "musculo": "Glúteos",
+    "tipo_equipo": "maquina",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-maq-ext-pierna-gluteo-horizontal",
+    "nombre": "Extensión de pierna para glúteo (horizontal)",
+    "musculo": "Glúteos",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-rotacion-cadera",
+    "nombre": "Rotación de cadera",
+    "musculo": "Glúteos",
+    "tipo_equipo": "maquina",
+    "dificultad": "Intermedio",
+    "series": "3 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-leg-press-gluteo",
+    "nombre": "Leg press",
+    "musculo": "Glúteos",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-maq-leg-press-horizontal-gluteo",
+    "nombre": "Leg press horizontal",
+    "musculo": "Glúteos",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-manc-hip-thrust",
+    "nombre": "Hip thrust con mancuerna (usando colchón para hip thrust)",
+    "musculo": "Glúteos",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-manc-sentadilla-bulgara",
+    "nombre": "Sentadilla búlgara (banco ajustable de apoyo)",
+    "musculo": "Glúteos",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-manc-puente-gluteo",
+    "nombre": "Puente de glúteo con mancuerna",
+    "musculo": "Glúteos",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-calist-puente-gluteo",
+    "nombre": "Puente de glúteo (colchón hip thrust)",
+    "musculo": "Glúteos",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15-20 reps",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ej-calist-patada-gluteo-liga",
+    "nombre": "Patada de glúteo / donkey kicks (con liga en forma de “8”)",
+    "musculo": "Glúteos",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15 reps por pierna",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ex-hombro-1",
+    "nombre": "Press Militar con Mancuernas",
+    "musculo": "Hombros",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "10 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ex-hombro-2",
+    "nombre": "Elevaciones Laterales",
+    "musculo": "Hombros",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-deltoides-laterales",
+    "nombre": "Máquina para deltoides laterales",
+    "musculo": "Hombros",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-manc-press-militar",
+    "nombre": "Press militar con mancuernas (sentado, banco ajustable)",
+    "musculo": "Hombros",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-manc-elevaciones-laterales",
+    "nombre": "Elevaciones laterales",
+    "musculo": "Hombros",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-manc-elevaciones-frontales",
+    "nombre": "Elevaciones frontales",
+    "musculo": "Hombros",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "12 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-manc-press-arnold",
+    "nombre": "Press Arnold",
+    "musculo": "Hombros",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ex-pant-1",
+    "nombre": "Elevación de Talones en Prensa",
+    "musculo": "Pantorrillas",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15-20 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-extension-pantorrilla",
+    "nombre": "Extensión de pantorrilla",
+    "musculo": "Pantorrillas",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15-20 reps",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ej-maq-costurera",
+    "nombre": "Costurera",
+    "musculo": "Pantorrillas",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15-20 reps",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ej-manc-elevacion-talones",
+    "nombre": "Elevación de talones con mancuernas (de pie o sentado en banco)",
+    "musculo": "Pantorrillas",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "15-20 reps",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ej-calist-elevacion-talones",
+    "nombre": "Elevación de talones de pie (peso corporal)",
+    "musculo": "Pantorrillas",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "25 reps",
+    "tiempo_descanso": "45 seg"
+  },
+  {
+    "id": "ex-pecho-1",
+    "nombre": "Press de Banca Plano",
+    "musculo": "Pecho",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "8-10 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ex-pecho-2",
+    "nombre": "Aperturas en Máquina Peck Deck",
+    "musculo": "Pecho",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "3 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-pec-deck",
+    "nombre": "Pec deck",
+    "musculo": "Pecho",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-maq-chest-press",
+    "nombre": "Chest press",
+    "musculo": "Pecho",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-manc-aperturas",
+    "nombre": "Aperturas con mancuernas (banco plano o inclinado)",
+    "musculo": "Pecho",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "12 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-manc-press-pecho-horizontal",
+    "nombre": "Banco Press de pecho horizontal",
+    "musculo": "Pecho",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-manc-press-pecho-declinado",
+    "nombre": "Banco Press de pecho declinado",
+    "musculo": "Pecho",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-manc-press-pecho-inclinado",
+    "nombre": "Banco Press de pecho inclinado",
+    "musculo": "Pecho",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-barra-press-pecho-horizontal",
+    "nombre": "Banco Press de pecho horizontal",
+    "musculo": "Pecho",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "8-10 reps",
+    "tiempo_descanso": "120 seg"
+  },
+  {
+    "id": "ej-barra-press-pecho-declinado",
+    "nombre": "Banco Press de pecho declinado",
+    "musculo": "Pecho",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "8-10 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-barra-press-pecho-inclinado",
+    "nombre": "Banco Press de pecho inclinado",
+    "musculo": "Pecho",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "8-10 reps",
+    "tiempo_descanso": "120 seg"
+  },
+  {
+    "id": "ex-trapecio-1",
+    "nombre": "Encogimientos con Mancuernas",
+    "musculo": "Trapecio",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ex-tricep-1",
+    "nombre": "Extensión de Tríceps en Polea",
+    "musculo": "Tríceps",
+    "tipo_equipo": "maquina",
+    "dificultad": "Principiante",
+    "series": "3 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-manc-extension-triceps-overhead",
+    "nombre": "Extensión de tríceps a una mano (overhead)",
+    "musculo": "Tríceps",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-manc-patada-triceps",
+    "nombre": "Patada de tríceps (remo con mancuerna en banco)",
+    "musculo": "Tríceps",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-manc-press-frances",
+    "nombre": "Press francés con mancuerna",
+    "musculo": "Tríceps",
+    "tipo_equipo": "peso_libre",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "60 seg"
+  },
+  {
+    "id": "ej-calist-fondos-paralelas",
+    "nombre": "Fondos en paralelas (jaula multifuncional)",
+    "musculo": "Tríceps",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Intermedio",
+    "series": "4 series",
+    "repeticiones": "10-12 reps",
+    "tiempo_descanso": "90 seg"
+  },
+  {
+    "id": "ej-calist-flexiones-cerradas",
+    "nombre": "Flexiones con agarre cerrado",
+    "musculo": "Tríceps",
+    "tipo_equipo": "sin_maquina",
+    "dificultad": "Principiante",
+    "series": "4 series",
+    "repeticiones": "12-15 reps",
+    "tiempo_descanso": "60 seg"
+  }
+]

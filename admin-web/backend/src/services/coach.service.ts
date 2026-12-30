@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { z } from 'zod';
 import { env } from '../config/env';
 import { getSupabaseClient, getSupabaseUserClient } from '../config/supabase';
@@ -74,26 +76,61 @@ interface UserCoachContext {
   favorites: { nombre: string; musculo: string }[];
 }
 
-// 1. Caché en memoria del catálogo (TTL: 5 minutos)
-const CATALOG_CACHE_TTL_MS = 5 * 60 * 1000;
+// 1. Catálogo local en archivo JSON + refresco en segundo plano cada 6 horas
+const LOCAL_EXERCISES_PATH = path.resolve(process.cwd(), 'src/data/exercises.local.json');
+const CATALOG_REFRESH_MS = 6 * 60 * 60 * 1000;
 let cachedExercises: CatalogExerciseRow[] = [];
-let cachedAt = 0;
+let lastSyncedAt = 0;
 
-async function getCachedExercises(): Promise<CatalogExerciseRow[]> {
+function readLocalExercisesFile(): CatalogExerciseRow[] {
+  try {
+    if (fs.existsSync(LOCAL_EXERCISES_PATH)) {
+      const raw = fs.readFileSync(LOCAL_EXERCISES_PATH, 'utf-8');
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed as CatalogExerciseRow[];
+    }
+  } catch {
+    // ignore and fallback to Supabase
+  }
+  return [];
+}
+
+async function getLocalExercises(): Promise<CatalogExerciseRow[]> {
+  if (cachedExercises.length === 0) {
+    cachedExercises = readLocalExercisesFile();
+  }
+
   const now = Date.now();
-  if (cachedExercises.length > 0 && now - cachedAt < CATALOG_CACHE_TTL_MS) {
+  if (cachedExercises.length > 0) {
+    // Refresco silencioso en segundo plano cada 6h sin bloquear la petición
+    if (now - lastSyncedAt > CATALOG_REFRESH_MS) {
+      lastSyncedAt = now;
+      void getSupabaseClient()
+        .from('ejercicios')
+        .select('id, nombre, musculo, tipo_equipo, dificultad, series, repeticiones, tiempo_descanso')
+        .order('musculo')
+        .then(({ data }) => {
+          if (data && data.length > 0) {
+            cachedExercises = data as CatalogExerciseRow[];
+            try {
+              fs.writeFileSync(LOCAL_EXERCISES_PATH, JSON.stringify(data, null, 2));
+            } catch {
+              // ignore write error
+            }
+          }
+        });
+    }
     return cachedExercises;
   }
 
   const { data } = await getSupabaseClient()
     .from('ejercicios')
     .select('id, nombre, musculo, tipo_equipo, dificultad, series, repeticiones, tiempo_descanso')
-    .order('musculo')
-    .limit(120);
+    .order('musculo');
 
   if (data && data.length > 0) {
     cachedExercises = data as CatalogExerciseRow[];
-    cachedAt = now;
+    lastSyncedAt = now;
   }
   return cachedExercises;
 }
@@ -143,50 +180,45 @@ export function checkCoachRateLimit(clientKey: string): { allowed: boolean; retr
   return { allowed: true };
 }
 
-// 3. Selección filtrada de ejercicios relevantes para ahorrar ~70% de tokens
-function selectRelevantExercises(
+// 3. Selección 100% local de ejercicios (0 tokens enviados del catálogo)
+function pickLocalRoutineDraft(
   message: string,
   exercises: CatalogExerciseRow[],
-): CatalogExerciseRow[] {
+): { label: string; picked: CatalogExerciseRow[] } | null {
   const q = message.toLowerCase();
-  const muscleMap: { keywords: string[]; muscles: string[] }[] = [
-    { keywords: ['pecho', 'pectoral', 'empuje', 'push'], muscles: ['Pecho', 'Hombros', 'Tríceps'] },
-    { keywords: ['espalda', 'dorsal', 'traccion', 'tracción', 'pull', 'trapecio'], muscles: ['Espalda', 'Dorsales', 'Trapecio', 'Bíceps'] },
-    { keywords: ['pierna', 'cuadricep', 'cuádricep', 'femoral', 'gluteo', 'glúteo', 'aductor', 'abductor', 'pantorrilla'], muscles: ['Cuádriceps', 'Femorales', 'Glúteos', 'Aductores', 'Abductores', 'Pantorrillas'] },
-    { keywords: ['brazo', 'bicep', 'bícep', 'tricep', 'trícep', 'antebrazo'], muscles: ['Bíceps', 'Tríceps', 'Antebrazos', 'Hombros'] },
-    { keywords: ['hombro', 'deltoide'], muscles: ['Hombros', 'Trapecio'] },
-    { keywords: ['abdomen', 'core', 'abs'], muscles: ['Abdomen'] },
+  const wantsRoutine = /rutina|arma|crea|plan|ejercicios para|entrenamiento|entreno/.test(q);
+
+  const muscleGroups: { keywords: string[]; muscles: string[]; label: string }[] = [
+    { keywords: ['gluteo', 'glúteo', 'pompa', 'cadera'], muscles: ['Glúteos', 'Femorales', 'Abductores'], label: 'Glúteo y Femoral' },
+    { keywords: ['pecho', 'pectoral', 'empuje', 'push'], muscles: ['Pecho', 'Hombros', 'Tríceps'], label: 'Pecho y Empuje' },
+    { keywords: ['espalda', 'dorsal', 'traccion', 'tracción', 'pull', 'trapecio'], muscles: ['Espalda', 'Dorsales', 'Bíceps'], label: 'Espalda y Bíceps' },
+    { keywords: ['pierna', 'cuadricep', 'cuádricep', 'femoral', 'aductor', 'abductor', 'pantorrilla'], muscles: ['Cuádriceps', 'Femorales', 'Glúteos', 'Pantorrillas'], label: 'Pierna Completa' },
+    { keywords: ['brazo', 'bicep', 'bícep', 'tricep', 'trícep', 'antebrazo'], muscles: ['Bíceps', 'Tríceps', 'Hombros'], label: 'Brazo y Hombro' },
+    { keywords: ['hombro', 'deltoide'], muscles: ['Hombros', 'Trapecio'], label: 'Hombro y Trapecio' },
+    { keywords: ['abdomen', 'core', 'abs'], muscles: ['Abdomen'], label: 'Core y Abdomen' },
   ];
 
-  const matchedMuscles = new Set<string>();
-  for (const group of muscleMap) {
-    if (group.keywords.some((kw) => q.includes(kw))) {
-      group.muscles.forEach((m) => matchedMuscles.add(m.toLowerCase()));
-    }
+  const matched = muscleGroups.find((g) => g.keywords.some((k) => q.includes(k)));
+  if (!wantsRoutine && !matched) return null;
+
+  const targets = matched?.muscles ?? ['Pecho', 'Espalda', 'Cuádriceps', 'Hombros'];
+  const picked: CatalogExerciseRow[] = [];
+
+  for (const m of targets) {
+    const candidates = exercises.filter(
+      (ex) => ex.musculo.toLowerCase() === m.toLowerCase() && !picked.some((p) => p.id === ex.id),
+    );
+    picked.push(...candidates.slice(0, 2));
   }
 
-  if (matchedMuscles.size > 0) {
-    const filtered = exercises.filter((e) => matchedMuscles.has(e.musculo.toLowerCase()));
-    if (filtered.length > 0) return filtered.slice(0, 32);
-  }
-
-  // Pregunta general: máximo 2 ejercicios por grupo muscular (~28 máx)
-  const counts = new Map<string, number>();
-  const balanced: CatalogExerciseRow[] = [];
-  for (const ex of exercises) {
-    const key = ex.musculo.toLowerCase();
-    const c = counts.get(key) ?? 0;
-    if (c < 2) {
-      balanced.push(ex);
-      counts.set(key, c + 1);
-    }
-    if (balanced.length >= 28) break;
-  }
-  return balanced;
+  const finalPicked = (picked.length > 0 ? picked : exercises.slice(0, 4)).slice(0, 5);
+  return {
+    label: matched ? `Rutina ${matched.label}` : 'Rutina Full Body',
+    picked: finalPicked,
+  };
 }
 
-async function fetchCoachContext(accessToken?: string, userId?: string) {
-  const exercises = await getCachedExercises();
+async function fetchUserContext(accessToken?: string, userId?: string) {
   let userContext: UserCoachContext | null = null;
 
   if (accessToken && userId) {
@@ -202,7 +234,7 @@ async function fetchCoachContext(accessToken?: string, userId?: string) {
         .select('id, nombre, dias, ejercicios')
         .eq('usuario_id', userId)
         .order('creado_en', { ascending: false })
-        .limit(15),
+        .limit(10),
       userClient
         .from('split_semanal')
         .select('dia, orden_dia, es_descanso, rutina_usuario_id, rutina_oficial_id')
@@ -213,12 +245,12 @@ async function fetchCoachContext(accessToken?: string, userId?: string) {
         .select('fecha, nombre_sesion, duracion_min, ejercicios_completados')
         .eq('usuario_id', userId)
         .order('fecha', { ascending: false })
-        .limit(15),
+        .limit(10),
       userClient
         .from('ejercicios_favoritos')
         .select('ejercicios(nombre, musculo)')
         .eq('usuario_id', userId)
-        .limit(20),
+        .limit(15),
     ]);
 
     const favorites = (favRes.data ?? [])
@@ -243,77 +275,56 @@ async function fetchCoachContext(accessToken?: string, userId?: string) {
     };
   }
 
-  return { exercises, userContext };
+  return userContext;
 }
 
-function buildSystemPrompt(
-  relevantExercises: CatalogExerciseRow[],
+function buildMinimalPrompt(
+  draft: { label: string; picked: CatalogExerciseRow[] } | null,
   userContext: UserCoachContext | null,
 ): string {
-  const catalogSummary = relevantExercises
-    .map((e) => `${e.id}|${e.nombre}|${e.musculo}|${e.tipo_equipo}`)
-    .join('\n');
-
-  let userSection = 'Usuario invitado (sin sesión iniciada).';
+  let userSection = 'Usuario invitado.';
   if (userContext) {
-    const routinesSummary =
-      userContext.routines.length > 0
-        ? userContext.routines
-            .map((r) => {
-              const exNames = (r.ejercicios ?? []).map((e) => e.nombre).filter(Boolean).join(', ');
-              return `  * ${r.nombre} [Días: ${(r.dias ?? []).join(', ') || 'Sin días'}] -> ${exNames || 'sin ejercicios'}`;
-            })
-            .join('\n')
-        : '  * Ninguna rutina guardada aún.';
+    const routines =
+      userContext.routines.map((r) => `${r.nombre}(${(r.ejercicios ?? []).length}ej)`).join(', ') || 'ninguna';
+    const favs = userContext.favorites.map((f) => f.nombre).join(', ') || 'ninguno';
+    const sessions =
+      userContext.recentSessions.slice(0, 5).map((s) => `${s.fecha}:${s.nombre_sesion}`).join(', ') || '0';
+    const split =
+      userContext.split
+        .map((s) => `${s.dia.slice(0, 3)}:${s.es_descanso ? 'Desc' : 'Ent'}`)
+        .join(' ') || 'sin split';
 
-    const splitSummary =
-      userContext.split.length > 0
-        ? userContext.split
-            .map((s) => `${s.dia}: ${s.es_descanso ? 'Descanso' : s.rutina_usuario_id ?? s.rutina_oficial_id ?? 'Entreno'}`)
-            .join(' | ')
-        : 'Sin split guardado en BD.';
-
-    const progressSummary =
-      userContext.recentSessions.length > 0
-        ? userContext.recentSessions
-            .slice(0, 7)
-            .map((p) => `${p.fecha}: ${p.nombre_sesion}`)
-            .join(', ')
-        : 'Sin sesiones registradas.';
-
-    const favSummary =
-      userContext.favorites.length > 0
-        ? userContext.favorites.map((f) => `${f.nombre} (${f.musculo})`).join(', ')
-        : 'Ninguno.';
-
-    userSection = `Atleta: ${userContext.nombreUsuario ?? 'Usuario'} | Peso: ${userContext.pesoKg ?? '?'} kg | Estatura: ${userContext.estaturaCm ?? '?'} cm | Objetivo: "${userContext.objetivo ?? 'Hipertrofia'}".
-Rutinas (${userContext.routines.length}):
-${routinesSummary}
-Split: ${splitSummary}
-Sesiones (${userContext.recentSessions.length}): ${progressSummary}
-Favoritos: ${favSummary}`;
+    userSection = `Atleta:${userContext.nombreUsuario ?? 'Usuario'}|${userContext.pesoKg ?? '?'}kg|${userContext.estaturaCm ?? '?'}cm|Obj:${userContext.objetivo ?? 'Hipertrofia'}
+Rutinas:${routines}
+Split:${split}
+Sesiones(${userContext.recentSessions.length}):${sessions}
+Favoritos:${favs}`;
   }
 
-  return `Eres el Coach IA oficial de WorkOut Black. Hablas en español, eres claro y motivador.
+  if (!draft) {
+    return `Eres Coach IA de WorkOut Black (español, breve y motivador).
 ${userSection}
+Responde SIEMPRE JSON válido: {"reply":"...","suggestedRoutine":null}`;
+  }
 
-Ejercicios disponibles (id|nombre|musculo|equipo):
-${catalogSummary}
+  const pickedCompact = draft.picked
+    .map((e) => `${e.id}|${e.nombre}|${e.series}|${e.repeticiones}|${e.tiempo_descanso}`)
+    .join('\n');
 
-Responde SIEMPRE en JSON válido:
+  return `Eres Coach IA de WorkOut Black (español, breve y motivador).
+${userSection}
+Ejercicios ya elegidos del catálogo local para ajustar series/reps/descanso según el atleta:
+${pickedCompact}
+
+Responde SIEMPRE JSON válido ajustando si hace falta series, repeticiones o tiempoDescanso (sin cambiar ejercicioId ni nombre):
 {
-  "reply": "Tu respuesta breve y útil en español.",
-  "suggestedRoutine": null
-}
-Si piden una rutina, incluye "suggestedRoutine" usando SOLO ids y nombres de la lista anterior:
-{
-  "reply": "Explicación breve...",
+  "reply": "Consejo breve...",
   "suggestedRoutine": {
-    "nombre": "Nombre de rutina",
+    "nombre": "${draft.label}",
     "descripcion": "Descripción corta",
     "dias": ["Lunes", "Miércoles", "Viernes"],
     "ejercicios": [
-      { "ejercicioId": "id", "nombre": "Nombre exacto", "series": "4 series", "repeticiones": "10-12 reps", "tiempoDescanso": "90 seg" }
+      { "ejercicioId": "id", "nombre": "Nombre", "series": "4 series", "repeticiones": "10-12 reps", "tiempoDescanso": "90 seg" }
     ]
   }
 }`;
@@ -321,7 +332,7 @@ Si piden una rutina, incluye "suggestedRoutine" usando SOLO ids y nombres de la 
 
 function buildInstantBackupResponse(
   message: string,
-  exercises: CatalogExerciseRow[],
+  draft: { label: string; picked: CatalogExerciseRow[] } | null,
   userContext: UserCoachContext | null,
 ) {
   const q = message.toLowerCase();
@@ -356,53 +367,29 @@ function buildInstantBackupResponse(
     };
   }
 
-  const muscleGroups: { keywords: string[]; muscles: string[]; label: string }[] = [
-    { keywords: ['gluteo', 'glúteo', 'pompa', 'cadera'], muscles: ['Glúteos', 'Femorales', 'Abductores'], label: 'Glúteo y Femoral' },
-    { keywords: ['pecho', 'pectoral', 'empuje'], muscles: ['Pecho', 'Hombros', 'Tríceps'], label: 'Pecho y Empuje' },
-    { keywords: ['espalda', 'dorsal', 'traccion', 'tracción', 'bicep', 'bícep'], muscles: ['Espalda', 'Dorsales', 'Bíceps'], label: 'Espalda y Bíceps' },
-    { keywords: ['pierna', 'cuadricep', 'cuádricep', 'femoral', 'pantorrilla'], muscles: ['Cuádriceps', 'Femorales', 'Glúteos', 'Pantorrillas'], label: 'Pierna Completa' },
-    { keywords: ['brazo', 'hombro', 'tricep', 'trícep'], muscles: ['Hombros', 'Bíceps', 'Tríceps'], label: 'Brazo y Hombro' },
-    { keywords: ['abdomen', 'core', 'abs'], muscles: ['Abdomen'], label: 'Core y Abdomen' },
-  ];
-
-  const matched = muscleGroups.find((g) => g.keywords.some((k) => q.includes(k)));
-  if (/rutina|arma|crea|plan|ejercicios para|entrenamiento/.test(q) || matched) {
-    const targets = matched?.muscles ?? ['Pecho', 'Espalda', 'Cuádriceps', 'Hombros'];
-    const picked: CatalogExerciseRow[] = [];
-    for (const m of targets) {
-      const candidates = exercises.filter(
-        (ex) => ex.musculo.toLowerCase() === m.toLowerCase() && !picked.some((p) => p.id === ex.id),
-      );
-      picked.push(...candidates.slice(0, 2));
-    }
-    const finalExercises = (picked.length > 0 ? picked : exercises.slice(0, 4)).slice(0, 5);
-    const routineName = matched ? `Rutina ${matched.label}` : 'Rutina Full Body';
-
+  if (draft && draft.picked.length > 0) {
     return {
       mode: 'local-backup' as const,
-      reply: `*(Respuesta instantánea de respaldo)* Te armé **${routineName}** con ${finalExercises.length} ejercicios reales de nuestro catálogo. Puedes guardarla directo en **Tus Rutinas**.`,
-      suggestedRoutine:
-        finalExercises.length > 0
-          ? {
-              nombre: routineName,
-              descripcion: `Rutina enfocada en ${matched?.label ?? 'cuerpo completo'}`,
-              dias: ['Lunes', 'Miércoles', 'Viernes'],
-              ejercicios: finalExercises.map((ex) => ({
-                ejercicioId: ex.id,
-                nombre: ex.nombre,
-                series: ex.series || '4 series',
-                repeticiones: ex.repeticiones || '10-12 reps',
-                tiempoDescanso: ex.tiempo_descanso || '90 seg',
-              })),
-            }
-          : null,
+      reply: `*(Respuesta instantánea local)* Te armé **${draft.label}** con ${draft.picked.length} ejercicios de nuestro catálogo local. Puedes guardarla directo en **Tus Rutinas**.`,
+      suggestedRoutine: {
+        nombre: draft.label,
+        descripcion: 'Rutina generada desde el catálogo local',
+        dias: ['Lunes', 'Miércoles', 'Viernes'],
+        ejercicios: draft.picked.map((ex) => ({
+          ejercicioId: ex.id,
+          nombre: ex.nombre,
+          series: ex.series || '4 series',
+          repeticiones: ex.repeticiones || '10-12 reps',
+          tiempoDescanso: ex.tiempo_descanso || '90 seg',
+        })),
+      },
     };
   }
 
   return {
     mode: 'local-backup' as const,
     reply:
-      '*(Respuesta instantánea de respaldo)* Los servidores de Gemini están saturados justo ahora, pero puedes pedirme una rutina de cualquier músculo (pecho, espalda, glúteo, pierna, brazo) o preguntar por tus rutinas, favoritos y progreso.',
+      '*(Respuesta instantánea local)* Pídeme una rutina de cualquier músculo (pecho, espalda, glúteo, pierna, brazo) o pregunta por tus rutinas, favoritos y progreso.',
     suggestedRoutine: null,
   };
 }
@@ -419,9 +406,13 @@ export async function askCoach(
     );
   }
 
-  const { exercises, userContext } = await fetchCoachContext(accessToken, userId);
-  const relevantExercises = selectRelevantExercises(message, exercises);
-  const systemPrompt = buildSystemPrompt(relevantExercises, userContext);
+  const [exercises, userContext] = await Promise.all([
+    getLocalExercises(),
+    fetchUserContext(accessToken, userId),
+  ]);
+
+  const draft = pickLocalRoutineDraft(message, exercises);
+  const systemPrompt = buildMinimalPrompt(draft, userContext);
   let rawJsonText = '';
   let activeProvider: 'gemini' | 'groq' = mode === 'groq' ? 'groq' : 'gemini';
 
@@ -436,12 +427,12 @@ export async function askCoach(
           signal: AbortSignal.timeout(6500),
           body: JSON.stringify({
             contents: [
-              { role: 'user', parts: [{ text: `${systemPrompt}\n\nPregunta del usuario: ${message}` }] },
+              { role: 'user', parts: [{ text: `${systemPrompt}\n\nPregunta: ${message}` }] },
             ],
             generationConfig: {
               responseMimeType: 'application/json',
-              temperature: 0.6,
-              maxOutputTokens: 700,
+              temperature: 0.5,
+              maxOutputTokens: 450,
             },
           }),
         });
@@ -476,8 +467,8 @@ export async function askCoach(
             { role: 'system', content: systemPrompt },
             { role: 'user', content: message },
           ],
-          temperature: 0.6,
-          max_tokens: 700,
+          temperature: 0.5,
+          max_tokens: 450,
         }),
       });
       if (res.ok) {
@@ -505,5 +496,5 @@ export async function askCoach(
     }
   }
 
-  return buildInstantBackupResponse(message, exercises, userContext);
+  return buildInstantBackupResponse(message, draft, userContext);
 }
